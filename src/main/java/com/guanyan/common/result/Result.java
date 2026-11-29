@@ -2,7 +2,9 @@ package com.guanyan.common.result;
 
 import com.guanyan.common.constant.CommonConstants;
 import com.guanyan.common.exception.ErrorCode;
+import lombok.Getter;
 
+@Getter
 public class Result<T> {
     private final Integer code;
     private final String message;
