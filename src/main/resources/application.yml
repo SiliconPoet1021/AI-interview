@@ -28,3 +28,9 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+
+app:
+  ai:
+    security:
+      api-key-encryption-key: ${APP_AI_CONFIG_ENCRYPTION_KEY:}
+      allow-fallback-encryption-key: true

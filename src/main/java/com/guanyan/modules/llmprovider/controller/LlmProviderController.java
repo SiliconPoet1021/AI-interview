@@ -1,14 +1,13 @@
 package com.guanyan.modules.llmprovider.controller;
 
 import com.guanyan.common.result.Result;
+import com.guanyan.modules.llmprovider.dto.CreateProviderRequest;
 import com.guanyan.modules.llmprovider.dto.ProviderDTO;
+import com.guanyan.modules.llmprovider.dto.UpdateProviderRequest;
 import com.guanyan.modules.llmprovider.service.LlmProviderConfigService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,4 +28,21 @@ public class LlmProviderController {
         return Result.success(configService.getProvider(id));
     }
 
+    @PostMapping
+    public Result<Void> createProvider(@RequestBody CreateProviderRequest request){
+        configService.createProvider(request);
+        return Result.success();
+    }
+
+    @PutMapping("/{id}")
+    public Result<Void> updateProvider(@PathVariable("id") String id, @RequestBody UpdateProviderRequest request){
+        configService.updateProvider(id, request);
+        return Result.success();
+    }
+
+    @DeleteMapping("/{id}")
+    public Result<Void> deleteProvider(@PathVariable("id") String id){
+        configService.deleteProvider(id);
+        return Result.success();
+    }
 }
