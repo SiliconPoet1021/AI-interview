@@ -27,7 +27,8 @@ public class LlmProviderConfigService {
                 .map(p->ProviderDTO.builder()
                         .id(p.getId())
                         .baseUrl(p.getBaseUrl())
-                        .maskedApiKey("***")
+                        .maskedApiKey(maskApiKey(encryptionService.decrypt(
+                                p.getApiKeyNonce(),p.getApiKeyCiphertext())))
                         .model(p.getModel())
                         .embeddingModel(p.getEmbeddingModel())
                         .embeddingDimensions(p.getEmbeddingDimensions())
@@ -46,7 +47,8 @@ public class LlmProviderConfigService {
         return ProviderDTO.builder()
                 .id(entity.getId())
                 .baseUrl(entity.getBaseUrl())
-                .maskedApiKey("***")
+                .maskedApiKey(maskApiKey(encryptionService.decrypt(
+                        entity.getApiKeyNonce(),entity.getApiKeyCiphertext())))
                 .model(entity.getModel())
                 .embeddingModel(entity.getEmbeddingModel())
                 .embeddingDimensions(entity.getEmbeddingDimensions())
@@ -114,5 +116,12 @@ public class LlmProviderConfigService {
             throw new BusinessException(ErrorCode.BAD_REQUEST,field+"不能为空");
         }
         return value.trim();
+    }
+
+    private String maskApiKey(String apiKey){
+        if (apiKey == null || apiKey.length() <=6){
+            return "***";
+        }
+        return apiKey.substring(0,3)+"***"+apiKey.substring(apiKey.length()-3);
     }
 }
