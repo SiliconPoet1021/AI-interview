@@ -160,7 +160,7 @@ public class FileStorageService {
                     .build();
             s3Client.headBucket(headRequest);
             log.info("存储桶已存在:{}",storageConfig.getBucket());
-        }catch (NoSuchKeyException e){
+        }catch (NoSuchBucketException e){
             createBucket();
         }catch (S3Exception e){
             if (e.statusCode() == 404){
@@ -235,7 +235,7 @@ public class FileStorageService {
         if ((ch >= 'a' && ch <= 'z') || (ch >= 'A'&& ch <= 'Z') || (ch >= '0' &&  ch <= '9')){
             return ch;
         }
-        if (ch == '.' || ch == '_' || ch == '_'){
+        if (ch == '.' || ch == '-' || ch == '_'){
             return ch;
         }
         return '_';
