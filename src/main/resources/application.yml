@@ -34,3 +34,10 @@ app:
     security:
       api-key-encryption-key: ${APP_AI_CONFIG_ENCRYPTION_KEY:}
       allow-fallback-encryption-key: true
+  storage:
+    endpoint: ${APP_STORAGE_ENDPOINT:http://localhost:9002}
+    access-key: ${APP_STORAGE_ACCESS_KEY:rustfsadmin}
+    secret-key: ${APP_STORAGE_SECRET_KEY:rustfsadmin}
+    bucket: ${APP_STORAGE_BUCKET:interview-guide}
+    region: us-east-1
+    auto-create-bucket: true
