@@ -41,3 +41,10 @@ app:
     bucket: ${APP_STORAGE_BUCKET:interview-guide}
     region: us-east-1
     auto-create-bucket: true
+  resume:
+    upload-dir: ${java.io.tmpdir}/ai-interview/resumes
+    allowed-types:
+      - application/pdf
+      - application/msword
+      - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      - text/plain
