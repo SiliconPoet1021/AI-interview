@@ -29,6 +29,17 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+  redis:
+    redisson:
+      config: |
+        singleServerConfig:
+          address: "redis://${REDIS_HOST:localhost}:${REDIS_PORT:6380}"
+          database: ${REDIS_DATABASE:0}
+          connectionMinimumIdleSize: 10
+          connectionPoolSize: 64
+          subscriptionConnectionMinimumIdleSize: 1
+          subscriptionConnectionPoolSize: 50
+
 app:
   ai:
     security:
